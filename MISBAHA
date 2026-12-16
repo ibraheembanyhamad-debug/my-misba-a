@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسبحة إلكترونية</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-color: #1e293b;
+      --text-color: #f8fafc;
+      --accent-color: #10b981;
+      --goal-color: #f59e0b;
+      --muted-color: #94a3b8;
+      --dhikr-size: 2rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-color);
+      padding: 14px 18px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .header h1 {
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-color);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn.active-goal {
+      background: var(--accent-color);
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .counter-card {
+      background: var(--card-color);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .dhikr-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .dhikr-text {
+      font-size: var(--dhikr-size);
+      font-weight: 700;
+      line-height: 1.5;
+      min-height: 3.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: font-size 0.2s ease;
+    }
+
+    .goal-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .count-display {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      user-select: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .count-display.goal-reached {
+      color: var(--goal-color);
+      transform: scale(1.06);
+    }
+
+    .goal-progress {
+      font-size: 0.95rem;
+      color: var(--muted-color);
+      min-height: 1.4em;
+    }
+
+    .goal-alert {
+      display: none;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--goal-color);
+      color: var(--goal-color);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .goal-alert.show {
+      display: block;
+    }
+
+    .tap-btn {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-color);
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+      transition: transform 0.1s ease, filter 0.2s ease;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .tap-btn:active {
+      transform: scale(0.93);
+      filter: brightness(0.95);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .panel {
+      background: var(--card-color);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel.open {
+      display: flex;
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 8px;
+    }
+
+    .row-inline {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row-inline input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 0.95rem;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-swatches {
+      display: flex;
+      gap: 10px;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>📿 المسبحة الإلكترونية</h1>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn" id="toggleListBtn">الأذكار</button>
+        <button class="btn" id="toggleSettingsBtn">الإعدادات</button>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <select class="dhikr-select" id="dhikrSelect"></select>
+      <div class="dhikr-text" id="dhikrDisplay">الحمد لله</div>
+
+      <div class="goal-presets">
+        <button class="btn goal-preset-btn" data-goal="33">هدف 33</button>
+        <button class="btn goal-preset-btn" data-goal="100">هدف 100</button>
+        <button class="btn goal-preset-btn" data-goal="0">مفتوح</button>
+      </div>
+
+      <div class="count-display" id="countDisplay">0</div>
+      <div class="goal-progress" id="goalProgress"></div>
+      <div class="goal-alert" id="goalAlert">🎉 أحسنت! لقد وصلت إلى الهدف المحدد</div>
+
+      <button class="tap-btn" id="tapBtn">سبّح</button>
+      <div class="actions">
+        <button class="btn" id="resetCurrentBtn">تصفير العداد</button>
+      </div>
+    </div>
+
+    <!-- قائمة الأذكار وإضافة ذكر جديد -->
+    <div class="panel" id="listPanel">
+      <h2>إضافة ذكر إلى القائمة</h2>
+      <div class="row-inline">
+        <input type="text" id="newDhikrInput" placeholder="مثال: أستغفر الله العظيم" />
+        <button class="btn btn-primary" id="addDhikrBtn">إضافة</button>
+      </div>
+    </div>
+
+    <!-- الإعدادات -->
+    <div class="panel" id="settingsPanel">
+      <h2>الإعدادات والهدف</h2>
+
+      <div class="setting-row">
+        <span>هدف مخصص للذكر الحالي</span>
+        <div class="row-inline" style="max-width: 180px;">
+          <input type="number" id="customGoalInput" min="1" placeholder="مثلاً 50" />
+          <button class="btn btn-primary" id="setCustomGoalBtn">تعيين</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label for="vibrateToggle">الاهتزاز عند الكبس</label>
+        <input type="checkbox" id="vibrateToggle" checked />
+      </div>
+
+      <div class="setting-row">
+        <span>حجم خط الذكر</span>
+        <div class="font-controls">
+          <button class="btn" id="fontDecreaseBtn">تصغير (-)</button>
+          <span id="fontSizeLabel">32px</span>
+          <button class="btn" id="fontIncreaseBtn">تكبير (+)</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span>لون الخلفية</span>
+        <div class="theme-swatches">
+          <button class="swatch" style="background: #0f172a;" data-bg="#0f172a" data-card="#1e293b" data-text="#f8fafc" title="ليلي داكن"></button>
+          <button class="swatch" style="background: #064e3b;" data-bg="#064e3b" data-card="#065f46" data-text="#ecfdf5" title="أخضر زمردي"></button>
+          <button class="swatch" style="background: #1e1b4b;" data-bg="#1e1b4b" data-card="#312e81" data-text="#eef2ff" title="نيلي هادئ"></button>
+          <button class="swatch" style="background: #f1f5f9; border-color: #0f172a;" data-bg="#f1f5f9" data-card="#ffffff" data-text="#0f172a" title="فاتح ناعم"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultAdhkar = [
+      "الحمد لله",
+      "لا إله إلا الله",
+      "سبحان الله",
+      "الله أكبر",
+      "أستغفر الله",
+      "لا حول ولا قوة إلا بالله"
+    ];
+
+    let state = JSON.parse(localStorage.getItem("misba_state_v2")) || {
+      adhkar: defaultAdhkar,
+      currentDhikr: defaultAdhkar[0],
+      counts: {},
+      goals: {},
+      vibrate: true,
+      fontSize: 32,
+      bg: "#0f172a",
+      card: "#1e293b",
+      text: "#f8fafc"
+    };
+
+    const dhikrSelect = document.getElementById("dhikrSelect");
+    const dhikrDisplay = document.getElementById("dhikrDisplay");
+    const countDisplay = document.getElementById("countDisplay");
+    const goalProgress = document.getElementById("goalProgress");
+    const goalAlert = document.getElementById("goalAlert");
+    const tapBtn = document.getElementById("tapBtn");
+    const resetCurrentBtn = document.getElementById("resetCurrentBtn");
+    const newDhikrInput = document.getElementById("newDhikrInput");
+    const addDhikrBtn = document.getElementById("addDhikrBtn");
+    const customGoalInput = document.getElementById("customGoalInput");
+    const setCustomGoalBtn = document.getElementById("setCustomGoalBtn");
+    const vibrateToggle = document.getElementById("vibrateToggle");
+    const fontSizeLabel = document.getElementById("fontSizeLabel");
+    const listPanel = document.getElementById("listPanel");
+    const settingsPanel = document.getElementById("settingsPanel");
+    const goalPresetBtns = document.querySelectorAll(".goal-preset-btn");
+
+    function saveState() {
+      localStorage.setItem("misba_state_v2", JSON.stringify(state));
+    }
+
+    function getCurrentGoal() {
+      return Number(state.goals[state.currentDhikr] || 0);
+    }
+
+    function setCurrentGoal(goalValue) {
+      const cleanGoal = Math.max(0, Math.floor(Number(goalValue) || 0));
+      state.goals[state.currentDhikr] = cleanGoal;
+      renderGoalUI();
+      saveState();
+    }
+
+    function applySettings() {
+      document.documentElement.style.setProperty("--bg-color", state.bg);
+      document.documentElement.style.setProperty("--card-color", state.card);
+      document.documentElement.style.setProperty("--text-color", state.text);
+      document.documentElement.style.setProperty("--dhikr-size", `${state.fontSize}px`);
+      vibrateToggle.checked = state.vibrate;
+      fontSizeLabel.textContent = `${state.fontSize}px`;
+    }
+
+    function renderSelect() {
+      dhikrSelect.innerHTML = "";
+      state.adhkar.forEach((item) => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        if (item === state.currentDhikr) option.selected = true;
+        dhikrSelect.appendChild(option);
+      });
+    }
+
+    function renderGoalUI() {
+      const count = state.counts[state.currentDhikr] || 0;
+      const goal = getCurrentGoal();
+
+      goalPresetBtns.forEach((btn) => {
+        btn.classList.toggle("active-goal", Number(btn.dataset.goal) === goal);
+      });
+
+      customGoalInput.value = goal > 0 ? goal : "";
+
+      if (goal > 0) {
+        goalProgress.textContent = `التقدم نحو الهدف: ${count} / ${goal}`;
+        const reached = count >= goal;
+        countDisplay.classList.toggle("goal-reached", reached);
+        goalAlert.classList.toggle("show", reached);
+      } else {
+        goalProgress.textContent = "العد مفتوح بدون هدف محدد";
+        countDisplay.classList.remove("goal-reached");
+        goalAlert.classList.remove("show");
+      }
+    }
+
+    function renderCounter() {
+      dhikrDisplay.textContent = state.currentDhikr;
+      countDisplay.textContent = state.counts[state.currentDhikr] || 0;
+      renderGoalUI();
+    }
+
+    tapBtn.addEventListener("click", () => {
+      const prevCount = state.counts[state.currentDhikr] || 0;
+      const nextCount = prevCount + 1;
+      const goal = getCurrentGoal();
+
+      state.counts[state.currentDhikr] = nextCount;
+      renderCounter();
+      saveState();
+
+      if (state.vibrate && navigator.vibrate) {
+        if (goal > 0 && nextCount === goal) {
+          navigator.vibrate([80, 50, 120]);
+        } else {
+          navigator.vibrate(25);
+        }
+      }
+    });
+
+    goalPresetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCurrentGoal(btn.dataset.goal);
+      });
+    });
+
+    setCustomGoalBtn.addEventListener("click", () => {
+      const val = Number(customGoalInput.value);
+      if (val > 0) {
+        setCurrentGoal(val);
+      }
+    });
+
+    dhikrSelect.addEventListener("change", (e) => {
+      state.currentDhikr = e.target.value;
+      renderCounter();
+      saveState();
+    });
+
+    resetCurrentBtn.addEventListener("click", () => {
+      state.counts[state.currentDhikr] = 0;
+      renderCounter();
+      saveState();
+    });
+
+    addDhikrBtn.addEventListener("click", () => {
+      const val = newDhikrInput.value.trim();
+      if (!val) return;
+      if (!state.adhkar.includes(val)) {
+        state.adhkar.push(val);
+      }
+      state.currentDhikr = val;
+      newDhikrInput.value = "";
+      renderSelect();
+      renderCounter();
+      saveState();
+    });
+
+    document.getElementById("toggleListBtn").addEventListener("click", () => {
+      listPanel.classList.toggle("open");
+      settingsPanel.classList.remove("open");
+    });
+
+    document.getElementById("toggleSettingsBtn").addEventListener("click", () => {
+      settingsPanel.classList.toggle("open");
+      listPanel.classList.remove("open");
+    });
+
+    vibrateToggle.addEventListener("change", (e) => {
+      state.vibrate = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById("fontIncreaseBtn").addEventListener("click", () => {
+      if (state.fontSize < 56) {
+        state.fontSize += 4;
+        applySettings();
+        saveState();
+      }
+    });
+
+    document.getElementById("fontDecreaseBtn").addEventListener("click", () => {
+      if (state.fontSize > 20) {
+        state.fontSize -= 4;
+        applySettings();
+        saveState();
+      }
+    });
+
+    document.querySelectorAll(".swatch").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bg = btn.dataset.bg;
+        state.card = btn.dataset.card;
+        state.text = btn.dataset.text;
+        applySettings();
+        saveState();
+      });
+    });
+
+    applySettings();
+    renderSelect();
+    renderCounter();
+  </script>
+</body>
+</html>
