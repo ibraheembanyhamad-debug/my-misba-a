@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10b981" />
-  <title>مسبحة إلكترونية وأوقات الصلاة</title>
+  <title>مسبحة إلكترونية وأوقات الصلاة والقبلة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -59,7 +59,7 @@
     }
 
     .header h1 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
     }
 
@@ -73,10 +73,10 @@
       background: rgba(255, 255, 255, 0.11);
       color: var(--text-color);
       border: none;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 11px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       transition: transform 0.12s ease, background 0.2s ease;
     }
@@ -162,7 +162,6 @@
       transition: font-size 0.2s ease;
     }
 
-    /* شريط الخرز التفاعلي للمسبحة */
     .misbaha-track {
       width: 100%;
       padding: 12px 10px;
@@ -173,7 +172,6 @@
       align-items: center;
       gap: 10px;
       overflow: hidden;
-      position: relative;
     }
 
     .bead {
@@ -191,14 +189,12 @@
       box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
     }
 
-    /* نمط الأحجار الكريمة */
     .style-stones .bead {
       border-radius: 42% 58% 48% 52% / 55% 42% 58% 45%;
       background-image: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0.35) 100%);
       box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.3);
     }
 
-    /* نمط الكرز */
     .style-cherry .bead {
       border-radius: 50%;
       background-color: var(--bead-color);
@@ -206,7 +202,6 @@
       box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
     }
 
-    /* نمط كلاسيكي */
     .style-classic .bead {
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.25);
@@ -435,15 +430,87 @@
       color: var(--muted-color);
       line-height: 1.5;
     }
+
+    .compass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .compass-dial {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.65));
+      border: 3px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease-out;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .compass-cardinal {
+      position: absolute;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted-color);
+    }
+
+    .dir-n { top: 8px; color: #ef4444; }
+    .dir-s { bottom: 8px; }
+    .dir-e { left: 10px; }
+    .dir-w { right: 10px; }
+
+    .qibla-pointer {
+      width: 10px;
+      height: 165px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: transform 0.2s ease-out;
+    }
+
+    .qibla-arrow {
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-bottom: 24px solid var(--accent-color);
+      filter: drop-shadow(0 2px 6px rgba(16, 185, 129, 0.55));
+    }
+
+    .qibla-badge {
+      margin-top: 6px;
+      background: var(--accent-color);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .qibla-deg {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <h1>📿 المسبحة وأوقات الصلاة</h1>
+      <h1>📿 المسبحة والمواقيت والقبلة</h1>
       <div class="nav-tabs">
         <button type="button" class="btn active-tab" id="tabMisbahaBtn">المسبحة</button>
         <button type="button" class="btn" id="tabPrayerBtn">أوقات الصلاة</button>
+        <button type="button" class="btn" id="tabCompassBtn">البوصلة</button>
         <button type="button" class="btn" id="toggleListBtn">الأذكار</button>
         <button type="button" class="btn" id="toggleSettingsBtn">الإعدادات</button>
       </div>
@@ -460,7 +527,6 @@
         <select class="dhikr-select" id="dhikrSelect"></select>
         <div class="dhikr-text" id="dhikrDisplay">الحمد لله</div>
 
-        <!-- خرز المسبحة التفاعلي -->
         <div class="misbaha-track style-stones" id="misbahaTrack" title="اضغط للتسبيح"></div>
 
         <div class="goal-presets">
@@ -551,4 +617,662 @@
           <button type="button" class="btn btn-primary" id="installAppBtn">تثبيت التطبيق</button>
         </div>
         <div class="install-tip" id="installTipText">
-          من الجوال: اضغط على «تثبيت التطبيق» أو من قائمة المتصفح اختر «إضافة إلى الشاشة
+          من الجوال: اضغط على «تثبيت التطبيق» أو من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم أوقات الصلاة -->
+    <div class="view-section" id="prayerView">
+      <div class="card">
+        <h2>🕌 أوقات الصلاة</h2>
+        <div class="row-inline">
+          <input type="text" id="cityInput" placeholder="المدينة (مثلاً: Irbid أو Amman)" />
+          <input type="text" id="countryInput" placeholder="الدولة (مثلاً: Jordan)" />
+          <button type="button" class="btn btn-primary" id="loadPrayerBtn">تحديث الأوقات</button>
+        </div>
+
+        <div class="next-prayer-box">
+          <div>
+            <div class="prayer-status" id="prayerLocationLabel">جاري تحديد المدينة...</div>
+            <div class="next-prayer-name" id="nextPrayerName">الصلاة القادمة: --</div>
+          </div>
+          <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
+        </div>
+
+        <div class="prayer-list" id="prayerList">
+          <div class="prayer-row"><span>جاري تحميل أوقات الصلاة...</span><span>--:--</span></div>
+        </div>
+        <div class="prayer-status" id="prayerStatusMsg"></div>
+      </div>
+    </div>
+
+    <!-- قسم البوصلة -->
+    <div class="view-section" id="compassView">
+      <div class="card compass-wrap">
+        <h2>🧭 بوصلة القبلة</h2>
+        <div class="qibla-deg" id="qiblaDegDisplay">--°</div>
+        <div class="prayer-status" id="qiblaCoordsLabel">الموقع: إربد، الأردن</div>
+
+        <div class="compass-dial" id="compassDial">
+          <span class="compass-cardinal dir-n">ش</span>
+          <span class="compass-cardinal dir-s">ج</span>
+          <span class="compass-cardinal dir-e">شـق</span>
+          <span class="compass-cardinal dir-w">غ</span>
+          <div class="qibla-pointer" id="qiblaPointer">
+            <div class="qibla-arrow"></div>
+            <span class="qibla-badge">القبلة</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="locateQiblaBtn">تحديد موقعي للقبلة</button>
+          <button type="button" class="btn" id="enableSensorBtn">تفعيل حساس البوصلة</button>
+        </div>
+        <div class="prayer-status" id="compassStatusMsg">
+          وجّه هاتفك بشكل أفقي؛ يشير السهم الأخضر نحو اتجاه القبلة.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const defaultAdhkar = [
+        "الحمد لله",
+        "لا إله إلا الله",
+        "سبحان الله",
+        "الله أكبر",
+        "أستغفر الله",
+        "لا حول ولا قوة إلا بالله"
+      ];
+
+      function getTodayKey() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      }
+
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem("misba_state_v5"));
+      } catch (err) {
+        saved = null;
+      }
+
+      const todayKey = getTodayKey();
+      const state = saved || {
+        adhkar: defaultAdhkar.slice(),
+        currentDhikr: defaultAdhkar[0],
+        counts: {},
+        goals: {},
+        dailyTotal: { date: todayKey, count: 0 },
+        vibrate: true,
+        fontSize: 30,
+        beadStyle: "stones",
+        beadColor: "#10b981",
+        bg: "#0f172a",
+        card: "#1e293b",
+        text: "#f8fafc",
+        city: "Irbid",
+        country: "Jordan",
+        lat: 32.5568,
+        lng: 35.8469
+      };
+
+      if (!state.dailyTotal || state.dailyTotal.date !== todayKey) {
+        state.dailyTotal = { date: todayKey, count: 0 };
+      }
+      if (!Array.isArray(state.adhkar) || state.adhkar.length === 0) {
+        state.adhkar = defaultAdhkar.slice();
+      }
+      if (!state.adhkar.includes(state.currentDhikr)) {
+        state.currentDhikr = state.adhkar[0];
+      }
+
+      const tabMisbahaBtn = document.getElementById("tabMisbahaBtn");
+      const tabPrayerBtn = document.getElementById("tabPrayerBtn");
+      const tabCompassBtn = document.getElementById("tabCompassBtn");
+      const misbahaView = document.getElementById("misbahaView");
+      const prayerView = document.getElementById("prayerView");
+      const compassView = document.getElementById("compassView");
+
+      const dhikrSelect = document.getElementById("dhikrSelect");
+      const dhikrChips = document.getElementById("dhikrChips");
+      const dhikrDisplay = document.getElementById("dhikrDisplay");
+      const misbahaTrack = document.getElementById("misbahaTrack");
+      const countDisplay = document.getElementById("countDisplay");
+      const todayTotalDisplay = document.getElementById("todayTotalDisplay");
+      const todayDateLabel = document.getElementById("todayDateLabel");
+      const goalProgress = document.getElementById("goalProgress");
+      const goalAlert = document.getElementById("goalAlert");
+      const tapBtn = document.getElementById("tapBtn");
+      const resetCurrentBtn = document.getElementById("resetCurrentBtn");
+      const resetTodayBtn = document.getElementById("resetTodayBtn");
+      const newDhikrInput = document.getElementById("newDhikrInput");
+      const addDhikrBtn = document.getElementById("addDhikrBtn");
+      const customGoalInput = document.getElementById("customGoalInput");
+      const setCustomGoalBtn = document.getElementById("setCustomGoalBtn");
+      const vibrateToggle = document.getElementById("vibrateToggle");
+      const fontSizeLabel = document.getElementById("fontSizeLabel");
+      const toggleListBtn = document.getElementById("toggleListBtn");
+      const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
+      const listPanel = document.getElementById("listPanel");
+      const settingsPanel = document.getElementById("settingsPanel");
+      const goalPresetBtns = document.querySelectorAll(".goal-preset-btn");
+      const beadStyleBtns = document.querySelectorAll(".bead-style-btn");
+      const customBeadColorInput = document.getElementById("customBeadColorInput");
+
+      const cityInput = document.getElementById("cityInput");
+      const countryInput = document.getElementById("countryInput");
+      const loadPrayerBtn = document.getElementById("loadPrayerBtn");
+      const prayerList = document.getElementById("prayerList");
+      const prayerLocationLabel = document.getElementById("prayerLocationLabel");
+      const nextPrayerName = document.getElementById("nextPrayerName");
+      const nextPrayerCountdown = document.getElementById("nextPrayerCountdown");
+      const prayerStatusMsg = document.getElementById("prayerStatusMsg");
+
+      const qiblaDegDisplay = document.getElementById("qiblaDegDisplay");
+      const qiblaCoordsLabel = document.getElementById("qiblaCoordsLabel");
+      const compassDial = document.getElementById("compassDial");
+      const qiblaPointer = document.getElementById("qiblaPointer");
+      const locateQiblaBtn = document.getElementById("locateQiblaBtn");
+      const enableSensorBtn = document.getElementById("enableSensorBtn");
+      const compassStatusMsg = document.getElementById("compassStatusMsg");
+
+      let currentTimings = null;
+      let currentHeading = 0;
+
+      function saveState() {
+        try {
+          localStorage.setItem("misba_state_v5", JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      function switchMainTab(tabName) {
+        misbahaView.classList.toggle("active", tabName === "misbaha");
+        prayerView.classList.toggle("active", tabName === "prayer");
+        compassView.classList.toggle("active", tabName === "compass");
+
+        tabMisbahaBtn.classList.toggle("active-tab", tabName === "misbaha");
+        tabPrayerBtn.classList.toggle("active-tab", tabName === "prayer");
+        tabCompassBtn.classList.toggle("active-tab", tabName === "compass");
+      }
+
+      tabMisbahaBtn.addEventListener("click", () => switchMainTab("misbaha"));
+      tabPrayerBtn.addEventListener("click", () => switchMainTab("prayer"));
+      tabCompassBtn.addEventListener("click", () => switchMainTab("compass"));
+
+      function renderBeads(count) {
+        misbahaTrack.className = `misbaha-track style-${state.beadStyle || "stones"}`;
+        misbahaTrack.innerHTML = "";
+        const totalBeads = 7;
+        for (let i = 0; i < totalBeads; i++) {
+          const bead = document.createElement("div");
+          const isCenter = i === 3;
+          bead.className = "bead" + (isCenter ? " center-bead" : "");
+          const shift = ((count % 3) - 1) * (isCenter ? 2 : 1.2);
+          bead.style.transform = `translateY(${shift}px)`;
+          bead.addEventListener("click", () => tapBtn.click());
+          misbahaTrack.appendChild(bead);
+        }
+      }
+
+      function getCurrentGoal() {
+        return Number((state.goals && state.goals[state.currentDhikr]) || 0);
+      }
+
+      function setCurrentGoal(goalValue) {
+        if (!state.goals) state.goals = {};
+        const cleanGoal = Math.max(0, Math.floor(Number(goalValue) || 0));
+        state.goals[state.currentDhikr] = cleanGoal;
+        renderGoalUI();
+        saveState();
+      }
+
+      function applySettings() {
+        const beadCol = state.beadColor || "#10b981";
+        document.documentElement.style.setProperty("--bg-color", state.bg || "#0f172a");
+        document.documentElement.style.setProperty("--card-color", state.card || "#1e293b");
+        document.documentElement.style.setProperty("--text-color", state.text || "#f8fafc");
+        document.documentElement.style.setProperty("--bead-color", beadCol);
+        document.documentElement.style.setProperty("--accent-color", beadCol);
+        document.documentElement.style.setProperty("--dhikr-size", `${state.fontSize || 30}px`);
+
+        vibrateToggle.checked = Boolean(state.vibrate);
+        fontSizeLabel.textContent = `${state.fontSize || 30}px`;
+        todayDateLabel.textContent = getTodayKey();
+        customBeadColorInput.value = beadCol;
+
+        beadStyleBtns.forEach((btn) => {
+          btn.classList.toggle("active-goal", btn.dataset.style === (state.beadStyle || "stones"));
+        });
+      }
+
+      function renderAdhkarList() {
+        dhikrSelect.innerHTML = "";
+        dhikrChips.innerHTML = "";
+
+        state.adhkar.forEach((item) => {
+          const option = document.createElement("option");
+          option.value = item;
+          option.textContent = item;
+          if (item === state.currentDhikr) option.selected = true;
+          dhikrSelect.appendChild(option);
+
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "dhikr-chip" + (item === state.currentDhikr ? " selected" : "");
+          chip.textContent = item;
+          chip.addEventListener("click", () => {
+            state.currentDhikr = item;
+            renderAdhkarList();
+            renderCounter();
+            saveState();
+          });
+          dhikrChips.appendChild(chip);
+        });
+      }
+
+      function renderGoalUI() {
+        const count = Number((state.counts && state.counts[state.currentDhikr]) || 0);
+        const goal = getCurrentGoal();
+
+        goalPresetBtns.forEach((btn) => {
+          btn.classList.toggle("active-goal", Number(btn.dataset.goal) === goal);
+        });
+
+        customGoalInput.value = goal > 0 ? goal : "";
+
+        if (goal > 0) {
+          goalProgress.textContent = `التقدم نحو الهدف: ${count} / ${goal}`;
+          const reached = count >= goal;
+          countDisplay.classList.toggle("goal-reached", reached);
+          goalAlert.classList.toggle("show", reached);
+        } else {
+          goalProgress.textContent = "العد مفتوح بدون هدف محدد";
+          countDisplay.classList.remove("goal-reached");
+          goalAlert.classList.remove("show");
+        }
+      }
+
+      function renderCounter() {
+        if (!state.dailyTotal || state.dailyTotal.date !== getTodayKey()) {
+          state.dailyTotal = { date: getTodayKey(), count: 0 };
+        }
+        const currentCount = Number((state.counts && state.counts[state.currentDhikr]) || 0);
+        dhikrDisplay.textContent = state.currentDhikr;
+        countDisplay.textContent = currentCount;
+        todayTotalDisplay.textContent = Number(state.dailyTotal.count || 0);
+        renderBeads(currentCount);
+        renderGoalUI();
+      }
+
+      tapBtn.addEventListener("click", () => {
+        if (!state.counts) state.counts = {};
+        if (!state.dailyTotal || state.dailyTotal.date !== getTodayKey()) {
+          state.dailyTotal = { date: getTodayKey(), count: 0 };
+        }
+        const prevCount = Number(state.counts[state.currentDhikr] || 0);
+        const nextCount = prevCount + 1;
+        const goal = getCurrentGoal();
+
+        state.counts[state.currentDhikr] = nextCount;
+        state.dailyTotal.count = Number(state.dailyTotal.count || 0) + 1;
+
+        renderCounter();
+        saveState();
+
+        if (state.vibrate && navigator.vibrate) {
+          if (goal > 0 && nextCount === goal) {
+            navigator.vibrate([80, 50, 120]);
+          } else {
+            navigator.vibrate(25);
+          }
+        }
+      });
+
+      beadStyleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.beadStyle = btn.dataset.style;
+          applySettings();
+          renderBeads(Number((state.counts && state.counts[state.currentDhikr]) || 0));
+          saveState();
+        });
+      });
+
+      document.querySelectorAll("[data-bead]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.beadColor = btn.dataset.bead;
+          applySettings();
+          saveState();
+        });
+      });
+
+      customBeadColorInput.addEventListener("input", (e) => {
+        state.beadColor = e.target.value;
+        applySettings();
+        saveState();
+      });
+
+      goalPresetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setCurrentGoal(btn.dataset.goal);
+        });
+      });
+
+      setCustomGoalBtn.addEventListener("click", () => {
+        const val = Number(customGoalInput.value);
+        if (val > 0) {
+          setCurrentGoal(val);
+        }
+      });
+
+      dhikrSelect.addEventListener("change", (e) => {
+        state.currentDhikr = e.target.value;
+        renderAdhkarList();
+        renderCounter();
+        saveState();
+      });
+
+      resetCurrentBtn.addEventListener("click", () => {
+        if (!state.counts) state.counts = {};
+        state.counts[state.currentDhikr] = 0;
+        renderCounter();
+        saveState();
+      });
+
+      resetTodayBtn.addEventListener("click", () => {
+        state.dailyTotal = { date: getTodayKey(), count: 0 };
+        renderCounter();
+        saveState();
+      });
+
+      function handleAddDhikr() {
+        const val = newDhikrInput.value.trim();
+        if (!val) return;
+        if (!state.adhkar.includes(val)) {
+          state.adhkar.push(val);
+        }
+        state.currentDhikr = val;
+        newDhikrInput.value = "";
+        renderAdhkarList();
+        renderCounter();
+        saveState();
+      }
+
+      addDhikrBtn.addEventListener("click", handleAddDhikr);
+      newDhikrInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleAddDhikr();
+      });
+
+      toggleListBtn.addEventListener("click", () => {
+        switchMainTab("misbaha");
+        const willOpen = !listPanel.classList.contains("open");
+        listPanel.classList.toggle("open", willOpen);
+        settingsPanel.classList.remove("open");
+        toggleListBtn.classList.toggle("active-tab", willOpen);
+        toggleSettingsBtn.classList.remove("active-tab");
+      });
+
+      toggleSettingsBtn.addEventListener("click", () => {
+        switchMainTab("misbaha");
+        const willOpen = !settingsPanel.classList.contains("open");
+        settingsPanel.classList.toggle("open", willOpen);
+        listPanel.classList.remove("open");
+        toggleSettingsBtn.classList.toggle("active-tab", willOpen);
+        toggleListBtn.classList.remove("active-tab");
+      });
+
+      vibrateToggle.addEventListener("change", (e) => {
+        state.vibrate = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById("fontIncreaseBtn").addEventListener("click", () => {
+        if ((state.fontSize || 30) < 56) {
+          state.fontSize = (state.fontSize || 30) + 4;
+          applySettings();
+          saveState();
+        }
+      });
+
+      document.getElementById("fontDecreaseBtn").addEventListener("click", () => {
+        if ((state.fontSize || 30) > 20) {
+          state.fontSize = (state.fontSize || 30) - 4;
+          applySettings();
+          saveState();
+        }
+      });
+
+      document.querySelectorAll("[data-bg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.bg = btn.dataset.bg;
+          state.card = btn.dataset.card;
+          state.text = btn.dataset.text;
+          applySettings();
+          saveState();
+        });
+      });
+
+      let deferredPrompt = null;
+      const installAppBtn = document.getElementById("installAppBtn");
+      const installTipText = document.getElementById("installTipText");
+
+      try {
+        const manifestObj = {
+          name: "مسبحة إلكترونية وأوقات الصلاة والقبلة",
+          short_name: "المسبحة",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#0f172a",
+          theme_color: "#10b981",
+          lang: "ar",
+          dir: "rtl"
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+      } catch (err) {}
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installTipText.textContent = "التطبيق جاهز للتنزيل مباشرة على جهازك! اضغط «تثبيت التطبيق».";
+      });
+
+      installAppBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          installTipText.textContent = "لتنزيله على الهاتف: افتح قائمة المتصفح (⋮ أو مشاركة) واختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).";
+        }
+      });
+
+      const prayerNamesAr = [
+        { key: "Fajr", label: "الفجر" },
+        { key: "Sunrise", label: "الشروق" },
+        { key: "Dhuhr", label: "الظهر" },
+        { key: "Asr", label: "العصر" },
+        { key: "Maghrib", label: "المغرب" },
+        { key: "Isha", label: "العشاء" }
+      ];
+
+      function cleanTimeStr(raw) {
+        return String(raw || "").split(" ")[0].slice(0, 5);
+      }
+
+      function parseTodayTime(hhmm) {
+        const parts = hhmm.split(":");
+        const d = new Date();
+        d.setHours(Number(parts[0] || 0), Number(parts[1] || 0), 0, 0);
+        return d;
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function renderPrayersUI() {
+        if (!currentTimings) return;
+        const now = new Date();
+        let nextPrayer = null;
+
+        const entries = prayerNamesAr.map((p) => {
+          const timeStr = cleanTimeStr(currentTimings[p.key]);
+          const dateObj = parseTodayTime(timeStr);
+          return { ...p, timeStr, dateObj };
+        });
+
+        for (const item of entries) {
+          if (item.dateObj > now) {
+            nextPrayer = item;
+            break;
+          }
+        }
+
+        if (!nextPrayer) {
+          const fajrTomorrow = new Date(entries[0].dateObj.getTime() + 24 * 60 * 60 * 1000);
+          nextPrayer = { ...entries[0], dateObj: fajrTomorrow };
+        }
+
+        nextPrayerName.textContent = `القادم: ${nextPrayer.label} (${nextPrayer.timeStr})`;
+        nextPrayerCountdown.textContent = `متبقي ${formatDuration(nextPrayer.dateObj - now)}`;
+
+        prayerList.innerHTML = "";
+        entries.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "prayer-row" + (item.key === nextPrayer.key ? " next" : "");
+          row.innerHTML = `<span>${item.label}</span><span class="prayer-time">${item.timeStr}</span>`;
+          prayerList.appendChild(row);
+        });
+      }
+
+      async function fetchPrayerTimes(city, country) {
+        const cleanCity = (city || "Irbid").trim();
+        const cleanCountry = (country || "Jordan").trim();
+        prayerStatusMsg.textContent = "جاري جلب المواقيت...";
+        try {
+          const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(cleanCity)}&country=${encodeURIComponent(cleanCountry)}&method=3`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Network error");
+          const data = await res.json();
+          if (data && data.data && data.data.timings) {
+            currentTimings = data.data.timings;
+            state.city = cleanCity;
+            state.country = cleanCountry;
+            saveState();
+            prayerLocationLabel.textContent = `${cleanCity}، ${cleanCountry}`;
+            prayerStatusMsg.textContent = "تم تحديث أوقات الصلاة بنجاح.";
+            renderPrayersUI();
+          } else {
+            throw new Error("Invalid data");
+          }
+        } catch (err) {
+          prayerStatusMsg.textContent = "تعذر جلب الأوقات حالياً، تأكد من اسم المدينة أو الاتصال بالإنترنت.";
+        }
+      }
+
+      function calculateQiblaBearing(lat, lng) {
+        const kaabaLat = (21.4225 * Math.PI) / 180;
+        const kaabaLng = (39.8262 * Math.PI) / 180;
+        const userLat = (lat * Math.PI) / 180;
+        const userLng = (lng * Math.PI) / 180;
+        const dLng = kaabaLng - userLng;
+
+        const y = Math.sin(dLng);
+        const x = Math.cos(userLat) * Math.tan(kaabaLat) - Math.sin(userLat) * Math.cos(dLng);
+        let bearing = (Math.atan2(y, x) * 180) / Math.PI;
+        return (bearing + 360) % 360;
+      }
+
+      function updateQiblaUI() {
+        const lat = Number(state.lat || 32.5568);
+        const lng = Number(state.lng || 35.8469);
+        const qiblaBearing = calculateQiblaBearing(lat, lng);
+        const rounded = Math.round(qiblaBearing);
+
+        qiblaDegDisplay.textContent = `${rounded}°`;
+        qiblaCoordsLabel.textContent = `الإحداثيات: ${lat.toFixed(2)}°، ${lng.toFixed(2)}°`;
+        compassDial.style.transform = `rotate(${-currentHeading}deg)`;
+        qiblaPointer.style.transform = `rotate(${qiblaBearing}deg)`;
+      }
+
+      function handleOrientationEvent(e) {
+        let heading = null;
+        if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
+          heading = e.webkitCompassHeading;
+        } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
+          heading = (360 - e.alpha) % 360;
+        }
+        if (heading !== null) {
+          currentHeading = heading;
+          updateQiblaUI();
+        }
+      }
+
+      locateQiblaBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          compassStatusMsg.textContent = "المتصفح لا يدعم تحديد الموقع الجغرافي.";
+          return;
+        }
+        compassStatusMsg.textContent = "جاري تحديد موقعك...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            state.lat = pos.coords.latitude;
+            state.lng = pos.coords.longitude;
+            saveState();
+            updateQiblaUI();
+            compassStatusMsg.textContent = "تم تحديث اتجاه القبلة حسب موقعك الحالي.";
+          },
+          () => {
+            compassStatusMsg.textContent = "تعذر الوصول للموقع؛ يتم استخدام الإحداثيات الحالية.";
+          }
+        );
+      });
+
+      enableSensorBtn.addEventListener("click", async () => {
+        try {
+          if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+            const permission = await DeviceOrientationEvent.requestPermission();
+            if (permission === "granted") {
+              window.addEventListener("deviceorientation", handleOrientationEvent, true);
+              compassStatusMsg.textContent = "تم تفعيل حساس البوصلة بنجاح.";
+            } else {
+              compassStatusMsg.textContent = "لم يتم منح إذن حساس الحركة؛ يعرض المؤشر زاوية القبلة الثابتة.";
+            }
+          } else {
+            window.addEventListener("deviceorientationabsolute", handleOrientationEvent, true);
+            window.addEventListener("deviceorientation", handleOrientationEvent, true);
+            compassStatusMsg.textContent = "تم تفعيل حساس البوصلة (إذا كان متوفراً في جهازك).";
+          }
+        } catch (err) {
+          compassStatusMsg.textContent = "تعذر تشغيل حساس البوصلة على هذا الجهاز.";
+        }
+      });
+
+      cityInput.value = state.city || "Irbid";
+      countryInput.value = state.country || "Jordan";
+
+      loadPrayerBtn.addEventListener("click", () => {
+        fetchPrayerTimes(cityInput.value, countryInput.value);
+      });
+
+      setInterval(renderPrayersUI, 1000);
+
+      applySettings();
+      renderAdhkarList();
+      renderCounter();
+      updateQiblaUI();
+      fetchPrayerTimes(cityInput.value, countryInput.value);
+    })();
+  </script>
+</body>
+</html>
