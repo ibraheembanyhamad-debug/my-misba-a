@@ -1,0 +1,11 @@
+{
+  "name": "مسبحة إلكترونية وأوقات الصلاة والقبلة",
+  "short_name": "مسبحة ومواقيت",
+  "start_url": "/my-misba-a/",
+  "scope": "/my-misba-a/",
+  "display": "standalone",
+  "background_color": "#0b1320",
+  "theme_color": "#0b1320",
+  "dir": "rtl",
+  "lang": "ar"
+}
