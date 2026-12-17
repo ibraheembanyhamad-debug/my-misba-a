@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسبحة إلكترونية</title>
+  <meta name="theme-color" content="#10b981" />
+  <title>مسبحة إلكترونية وأوقات الصلاة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-color: #0f172a;
       --card-color: #1e293b;
       --text-color: #f8fafc;
       --accent-color: #10b981;
+      --bead-color: #10b981;
       --goal-color: #f59e0b;
       --muted-color: #94a3b8;
-      --dhikr-size: 2rem;
+      --dhikr-size: 1.9rem;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "Cairo", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
@@ -29,40 +34,50 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
+      padding: 16px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       background: var(--card-color);
-      padding: 14px 18px;
-      border-radius: 16px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      padding: 14px 16px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
     }
 
     .header h1 {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.11);
       color: var(--text-color);
       border: none;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 7px 12px;
+      border-radius: 11px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
       transition: transform 0.12s ease, background 0.2s ease;
     }
 
@@ -74,25 +89,55 @@
     .btn.active-tab {
       background: var(--accent-color);
       color: #ffffff;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .btn-primary {
       background: var(--accent-color);
       color: #ffffff;
-      font-weight: bold;
+      font-weight: 700;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--card-color);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .counter-card {
-      background: var(--card-color);
-      border-radius: 24px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 16px;
+      text-align: center;
+      padding: 22px 18px;
+    }
+
+    .stats-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.35);
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      color: var(--muted-color);
+    }
+
+    .stats-bar strong {
+      color: var(--text-color);
     }
 
     .dhikr-select {
@@ -102,19 +147,70 @@
       border: 1px solid rgba(148, 163, 184, 0.3);
       background: var(--bg-color);
       color: var(--text-color);
-      font-size: 1rem;
+      font-size: 0.96rem;
       outline: none;
     }
 
     .dhikr-text {
       font-size: var(--dhikr-size);
-      font-weight: 700;
-      line-height: 1.5;
-      min-height: 3.2em;
+      font-weight: 800;
+      line-height: 1.45;
+      min-height: 2.8em;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: font-size 0.2s ease;
+    }
+
+    /* شريط الخرز التفاعلي للمسبحة */
+    .misbaha-track {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bead {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      background-color: var(--bead-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .bead.center-bead {
+      width: 34px;
+      height: 34px;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+
+    /* نمط الأحجار الكريمة */
+    .style-stones .bead {
+      border-radius: 42% 58% 48% 52% / 55% 42% 58% 45%;
+      background-image: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0.35) 100%);
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* نمط الكرز */
+    .style-cherry .bead {
+      border-radius: 50%;
+      background-color: var(--bead-color);
+      background-image: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.32) 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* نمط كلاسيكي */
+    .style-classic .bead {
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     }
 
     .goal-presets {
@@ -125,10 +221,11 @@
     }
 
     .count-display {
-      font-size: 3.2rem;
+      font-size: 3rem;
       font-weight: 800;
       color: var(--accent-color);
       user-select: none;
+      line-height: 1.1;
       transition: color 0.2s ease, transform 0.2s ease;
     }
 
@@ -138,9 +235,9 @@
     }
 
     .goal-progress {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--muted-color);
-      min-height: 1.4em;
+      min-height: 1.3em;
     }
 
     .goal-alert {
@@ -152,7 +249,7 @@
       border: 1px solid var(--goal-color);
       color: var(--goal-color);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     .goal-alert.show {
@@ -160,16 +257,17 @@
     }
 
     .tap-btn {
-      width: 160px;
-      height: 160px;
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
       border: none;
-      background: var(--accent-color);
+      background-color: var(--bead-color);
       color: #ffffff;
-      font-size: 1.35rem;
-      font-weight: bold;
+      font-size: 1.3rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
       transition: transform 0.1s ease, filter 0.2s ease;
       user-select: none;
       touch-action: manipulation;
@@ -185,13 +283,10 @@
       gap: 10px;
       width: 100%;
       justify-content: center;
+      flex-wrap: wrap;
     }
 
     .panel {
-      background: var(--card-color);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       display: none;
       flex-direction: column;
       gap: 14px;
@@ -201,8 +296,10 @@
       display: flex;
     }
 
-    .panel h2 {
-      font-size: 1.05rem;
+    .panel h2,
+    .card h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
       border-bottom: 1px solid rgba(148, 163, 184, 0.2);
       padding-bottom: 8px;
     }
@@ -210,16 +307,19 @@
     .row-inline {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .row-inline input {
+    .row-inline input,
+    .row-inline select {
       flex: 1;
+      min-width: 125px;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid rgba(148, 163, 184, 0.3);
       background: var(--bg-color);
       color: var(--text-color);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     .dhikr-chips {
@@ -235,14 +335,14 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .dhikr-chip.selected {
       background: var(--accent-color);
       color: #ffffff;
       border-color: var(--accent-color);
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .setting-row {
@@ -253,356 +353,202 @@
       flex-wrap: wrap;
     }
 
-    .font-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .font-controls,
     .theme-swatches {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .swatch {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 2px solid #ffffff;
       cursor: pointer;
+    }
+
+    .color-picker-input {
+      width: 44px;
+      height: 34px;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .next-prayer-box {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .next-prayer-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
+
+    .next-prayer-countdown {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prayer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid transparent;
+    }
+
+    .prayer-row.next {
+      border-color: var(--accent-color);
+      background: rgba(16, 185, 129, 0.12);
+      font-weight: 700;
+    }
+
+    .prayer-time {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .prayer-status,
+    .install-tip {
+      font-size: 0.86rem;
+      color: var(--muted-color);
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <h1>📿 المسبحة الإلكترونية</h1>
-      <div style="display: flex; gap: 8px;">
+      <h1>📿 المسبحة وأوقات الصلاة</h1>
+      <div class="nav-tabs">
+        <button type="button" class="btn active-tab" id="tabMisbahaBtn">المسبحة</button>
+        <button type="button" class="btn" id="tabPrayerBtn">أوقات الصلاة</button>
         <button type="button" class="btn" id="toggleListBtn">الأذكار</button>
         <button type="button" class="btn" id="toggleSettingsBtn">الإعدادات</button>
       </div>
     </div>
 
-    <div class="counter-card">
-      <select class="dhikr-select" id="dhikrSelect"></select>
-      <div class="dhikr-text" id="dhikrDisplay">الحمد لله</div>
+    <!-- قسم المسبحة -->
+    <div class="view-section active" id="misbahaView">
+      <div class="card counter-card">
+        <div class="stats-bar">
+          <span>إجمالي تسبيح اليوم: <strong id="todayTotalDisplay">0</strong></span>
+          <span id="todayDateLabel"></span>
+        </div>
 
-      <div class="goal-presets">
-        <button type="button" class="btn goal-preset-btn" data-goal="33">هدف 33</button>
-        <button type="button" class="btn goal-preset-btn" data-goal="100">هدف 100</button>
-        <button type="button" class="btn goal-preset-btn" data-goal="0">مفتوح</button>
-      </div>
+        <select class="dhikr-select" id="dhikrSelect"></select>
+        <div class="dhikr-text" id="dhikrDisplay">الحمد لله</div>
 
-      <div class="count-display" id="countDisplay">0</div>
-      <div class="goal-progress" id="goalProgress"></div>
-      <div class="goal-alert" id="goalAlert">🎉 أحسنت! لقد وصلت إلى الهدف المحدد</div>
+        <!-- خرز المسبحة التفاعلي -->
+        <div class="misbaha-track style-stones" id="misbahaTrack" title="اضغط للتسبيح"></div>
 
-      <button type="button" class="tap-btn" id="tapBtn">سبّح</button>
-      <div class="actions">
-        <button type="button" class="btn" id="resetCurrentBtn">تصفير العداد</button>
-      </div>
-    </div>
+        <div class="goal-presets">
+          <button type="button" class="btn goal-preset-btn" data-goal="33">هدف 33</button>
+          <button type="button" class="btn goal-preset-btn" data-goal="100">هدف 100</button>
+          <button type="button" class="btn goal-preset-btn" data-goal="0">مفتوح</button>
+        </div>
 
-    <!-- قائمة الأذكار وإضافة ذكر جديد -->
-    <div class="panel" id="listPanel">
-      <h2>قائمة الأذكار</h2>
-      <div class="dhikr-chips" id="dhikrChips"></div>
-      <div class="row-inline">
-        <input type="text" id="newDhikrInput" placeholder="مثال: أستغفر الله العظيم" />
-        <button type="button" class="btn btn-primary" id="addDhikrBtn">إضافة</button>
-      </div>
-    </div>
+        <div class="count-display" id="countDisplay">0</div>
+        <div class="goal-progress" id="goalProgress"></div>
+        <div class="goal-alert" id="goalAlert">🎉 أحسنت! لقد وصلت إلى الهدف المحدد</div>
 
-    <!-- الإعدادات -->
-    <div class="panel" id="settingsPanel">
-      <h2>الإعدادات والهدف</h2>
-
-      <div class="setting-row">
-        <span>هدف مخصص للذكر الحالي</span>
-        <div class="row-inline" style="max-width: 180px;">
-          <input type="number" id="customGoalInput" min="1" placeholder="مثلاً 50" />
-          <button type="button" class="btn btn-primary" id="setCustomGoalBtn">تعيين</button>
+        <button type="button" class="tap-btn" id="tapBtn">سبّح</button>
+        <div class="actions">
+          <button type="button" class="btn" id="resetCurrentBtn">تصفير العداد</button>
+          <button type="button" class="btn" id="resetTodayBtn">تصفير إجمالي اليوم</button>
         </div>
       </div>
 
-      <div class="setting-row">
-        <label for="vibrateToggle">الاهتزاز عند الكبس</label>
-        <input type="checkbox" id="vibrateToggle" checked />
-      </div>
-
-      <div class="setting-row">
-        <span>حجم خط الذكر</span>
-        <div class="font-controls">
-          <button type="button" class="btn" id="fontDecreaseBtn">تصغير (-)</button>
-          <span id="fontSizeLabel">32px</span>
-          <button type="button" class="btn" id="fontIncreaseBtn">تكبير (+)</button>
+      <!-- قائمة الأذكار -->
+      <div class="card panel" id="listPanel">
+        <h2>قائمة الأذكار</h2>
+        <div class="dhikr-chips" id="dhikrChips"></div>
+        <div class="row-inline">
+          <input type="text" id="newDhikrInput" placeholder="مثال: أستغفر الله العظيم" />
+          <button type="button" class="btn btn-primary" id="addDhikrBtn">إضافة</button>
         </div>
       </div>
 
-      <div class="setting-row">
-        <span>لون الخلفية</span>
-        <div class="theme-swatches">
-          <button type="button" class="swatch" style="background: #0f172a;" data-bg="#0f172a" data-card="#1e293b" data-text="#f8fafc" title="ليلي داكن"></button>
-          <button type="button" class="swatch" style="background: #064e3b;" data-bg="#064e3b" data-card="#065f46" data-text="#ecfdf5" title="أخضر زمردي"></button>
-          <button type="button" class="swatch" style="background: #1e1b4b;" data-bg="#1e1b4b" data-card="#312e81" data-text="#eef2ff" title="نيلي هادئ"></button>
-          <button type="button" class="swatch" style="background: #f1f5f9; border-color: #0f172a;" data-bg="#f1f5f9" data-card="#ffffff" data-text="#0f172a" title="فاتح ناعم"></button>
+      <!-- الإعدادات -->
+      <div class="card panel" id="settingsPanel">
+        <h2>الإعدادات وتخصيص المسبحة</h2>
+
+        <div class="setting-row">
+          <span>نوع المسبحة</span>
+          <div class="font-controls">
+            <button type="button" class="btn bead-style-btn" data-style="stones">أحجار</button>
+            <button type="button" class="btn bead-style-btn" data-style="cherry">كرز</button>
+            <button type="button" class="btn bead-style-btn" data-style="classic">كلاسيكي</button>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <script>
-    (function () {
-      const defaultAdhkar = [
-        "الحمد لله",
-        "لا إله إلا الله",
-        "سبحان الله",
-        "الله أكبر",
-        "أستغفر الله",
-        "لا حول ولا قوة إلا بالله"
-      ];
+        <div class="setting-row">
+          <span>لون المسبحة (أي لون تحب)</span>
+          <div class="font-controls">
+            <button type="button" class="swatch" style="background: #9f1239;" data-bead="#9f1239" title="كرزي عنابي"></button>
+            <button type="button" class="swatch" style="background: #0ea5e9;" data-bead="#0ea5e9" title="فيروزي"></button>
+            <button type="button" class="swatch" style="background: #d97706;" data-bead="#d97706" title="كهرماني"></button>
+            <button type="button" class="swatch" style="background: #10b981;" data-bead="#10b981" title="زمردي"></button>
+            <input type="color" class="color-picker-input" id="customBeadColorInput" value="#10b981" title="اختر أي لون" />
+          </div>
+        </div>
 
-      let saved = null;
-      try {
-        saved = JSON.parse(localStorage.getItem("misba_state_v2"));
-      } catch (err) {
-        saved = null;
-      }
+        <div class="setting-row">
+          <span>هدف مخصص للذكر الحالي</span>
+          <div class="row-inline" style="max-width: 190px;">
+            <input type="number" id="customGoalInput" min="1" placeholder="مثلاً 50" />
+            <button type="button" class="btn btn-primary" id="setCustomGoalBtn">تعيين</button>
+          </div>
+        </div>
 
-      const state = saved || {
-        adhkar: defaultAdhkar.slice(),
-        currentDhikr: defaultAdhkar[0],
-        counts: {},
-        goals: {},
-        vibrate: true,
-        fontSize: 32,
-        bg: "#0f172a",
-        card: "#1e293b",
-        text: "#f8fafc"
-      };
+        <div class="setting-row">
+          <label for="vibrateToggle">الاهتزاز عند الكبس</label>
+          <input type="checkbox" id="vibrateToggle" checked />
+        </div>
 
-      if (!Array.isArray(state.adhkar) || state.adhkar.length === 0) {
-        state.adhkar = defaultAdhkar.slice();
-      }
-      if (!state.adhkar.includes(state.currentDhikr)) {
-        state.currentDhikr = state.adhkar[0];
-      }
+        <div class="setting-row">
+          <span>حجم خط الذكر</span>
+          <div class="font-controls">
+            <button type="button" class="btn" id="fontDecreaseBtn">تصغير (-)</button>
+            <span id="fontSizeLabel">30px</span>
+            <button type="button" class="btn" id="fontIncreaseBtn">تكبير (+)</button>
+          </div>
+        </div>
 
-      const dhikrSelect = document.getElementById("dhikrSelect");
-      const dhikrChips = document.getElementById("dhikrChips");
-      const dhikrDisplay = document.getElementById("dhikrDisplay");
-      const countDisplay = document.getElementById("countDisplay");
-      const goalProgress = document.getElementById("goalProgress");
-      const goalAlert = document.getElementById("goalAlert");
-      const tapBtn = document.getElementById("tapBtn");
-      const resetCurrentBtn = document.getElementById("resetCurrentBtn");
-      const newDhikrInput = document.getElementById("newDhikrInput");
-      const addDhikrBtn = document.getElementById("addDhikrBtn");
-      const customGoalInput = document.getElementById("customGoalInput");
-      const setCustomGoalBtn = document.getElementById("setCustomGoalBtn");
-      const vibrateToggle = document.getElementById("vibrateToggle");
-      const fontSizeLabel = document.getElementById("fontSizeLabel");
-      const toggleListBtn = document.getElementById("toggleListBtn");
-      const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
-      const listPanel = document.getElementById("listPanel");
-      const settingsPanel = document.getElementById("settingsPanel");
-      const goalPresetBtns = document.querySelectorAll(".goal-preset-btn");
+        <div class="setting-row">
+          <span>لون الخلفية</span>
+          <div class="theme-swatches">
+            <button type="button" class="swatch" style="background: #0f172a;" data-bg="#0f172a" data-card="#1e293b" data-text="#f8fafc" title="ليلي داكن"></button>
+            <button type="button" class="swatch" style="background: #064e3b;" data-bg="#064e3b" data-card="#065f46" data-text="#ecfdf5" title="أخضر زمردي"></button>
+            <button type="button" class="swatch" style="background: #1e1b4b;" data-bg="#1e1b4b" data-card="#312e81" data-text="#eef2ff" title="نيلي هادئ"></button>
+            <button type="button" class="swatch" style="background: #f1f5f9; border-color: #0f172a;" data-bg="#f1f5f9" data-card="#ffffff" data-text="#0f172a" title="فاتح ناعم"></button>
+          </div>
+        </div>
 
-      function saveState() {
-        try {
-          localStorage.setItem("misba_state_v2", JSON.stringify(state));
-        } catch (err) {}
-      }
-
-      function getCurrentGoal() {
-        return Number(state.goals && state.goals[state.currentDhikr] ? state.goals[state.currentDhikr] : 0);
-      }
-
-      function setCurrentGoal(goalValue) {
-        if (!state.goals) state.goals = {};
-        const cleanGoal = Math.max(0, Math.floor(Number(goalValue) || 0));
-        state.goals[state.currentDhikr] = cleanGoal;
-        renderGoalUI();
-        saveState();
-      }
-
-      function applySettings() {
-        document.documentElement.style.setProperty("--bg-color", state.bg || "#0f172a");
-        document.documentElement.style.setProperty("--card-color", state.card || "#1e293b");
-        document.documentElement.style.setProperty("--text-color", state.text || "#f8fafc");
-        document.documentElement.style.setProperty("--dhikr-size", `${state.fontSize || 32}px`);
-        vibrateToggle.checked = Boolean(state.vibrate);
-        fontSizeLabel.textContent = `${state.fontSize || 32}px`;
-      }
-
-      function renderAdhkarList() {
-        dhikrSelect.innerHTML = "";
-        dhikrChips.innerHTML = "";
-
-        state.adhkar.forEach((item) => {
-          const option = document.createElement("option");
-          option.value = item;
-          option.textContent = item;
-          if (item === state.currentDhikr) option.selected = true;
-          dhikrSelect.appendChild(option);
-
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "dhikr-chip" + (item === state.currentDhikr ? " selected" : "");
-          chip.textContent = item;
-          chip.addEventListener("click", () => {
-            state.currentDhikr = item;
-            renderAdhkarList();
-            renderCounter();
-            saveState();
-          });
-          dhikrChips.appendChild(chip);
-        });
-      }
-
-      function renderGoalUI() {
-        const count = Number((state.counts && state.counts[state.currentDhikr]) || 0);
-        const goal = getCurrentGoal();
-
-        goalPresetBtns.forEach((btn) => {
-          btn.classList.toggle("active-goal", Number(btn.dataset.goal) === goal);
-        });
-
-        customGoalInput.value = goal > 0 ? goal : "";
-
-        if (goal > 0) {
-          goalProgress.textContent = `التقدم نحو الهدف: ${count} / ${goal}`;
-          const reached = count >= goal;
-          countDisplay.classList.toggle("goal-reached", reached);
-          goalAlert.classList.toggle("show", reached);
-        } else {
-          goalProgress.textContent = "العد مفتوح بدون هدف محدد";
-          countDisplay.classList.remove("goal-reached");
-          goalAlert.classList.remove("show");
-        }
-      }
-
-      function renderCounter() {
-        dhikrDisplay.textContent = state.currentDhikr;
-        countDisplay.textContent = Number((state.counts && state.counts[state.currentDhikr]) || 0);
-        renderGoalUI();
-      }
-
-      tapBtn.addEventListener("click", () => {
-        if (!state.counts) state.counts = {};
-        const prevCount = Number(state.counts[state.currentDhikr] || 0);
-        const nextCount = prevCount + 1;
-        const goal = getCurrentGoal();
-
-        state.counts[state.currentDhikr] = nextCount;
-        renderCounter();
-        saveState();
-
-        if (state.vibrate && navigator.vibrate) {
-          if (goal > 0 && nextCount === goal) {
-            navigator.vibrate([80, 50, 120]);
-          } else {
-            navigator.vibrate(25);
-          }
-        }
-      });
-
-      goalPresetBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setCurrentGoal(btn.dataset.goal);
-        });
-      });
-
-      setCustomGoalBtn.addEventListener("click", () => {
-        const val = Number(customGoalInput.value);
-        if (val > 0) {
-          setCurrentGoal(val);
-        }
-      });
-
-      dhikrSelect.addEventListener("change", (e) => {
-        state.currentDhikr = e.target.value;
-        renderAdhkarList();
-        renderCounter();
-        saveState();
-      });
-
-      resetCurrentBtn.addEventListener("click", () => {
-        if (!state.counts) state.counts = {};
-        state.counts[state.currentDhikr] = 0;
-        renderCounter();
-        saveState();
-      });
-
-      function handleAddDhikr() {
-        const val = newDhikrInput.value.trim();
-        if (!val) return;
-        if (!state.adhkar.includes(val)) {
-          state.adhkar.push(val);
-        }
-        state.currentDhikr = val;
-        newDhikrInput.value = "";
-        renderAdhkarList();
-        renderCounter();
-        saveState();
-      }
-
-      addDhikrBtn.addEventListener("click", handleAddDhikr);
-      newDhikrInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") handleAddDhikr();
-      });
-
-      toggleListBtn.addEventListener("click", () => {
-        const willOpen = !listPanel.classList.contains("open");
-        listPanel.classList.toggle("open", willOpen);
-        settingsPanel.classList.remove("open");
-        toggleListBtn.classList.toggle("active-tab", willOpen);
-        toggleSettingsBtn.classList.remove("active-tab");
-      });
-
-      toggleSettingsBtn.addEventListener("click", () => {
-        const willOpen = !settingsPanel.classList.contains("open");
-        settingsPanel.classList.toggle("open", willOpen);
-        listPanel.classList.remove("open");
-        toggleSettingsBtn.classList.toggle("active-tab", willOpen);
-        toggleListBtn.classList.remove("active-tab");
-      });
-
-      vibrateToggle.addEventListener("change", (e) => {
-        state.vibrate = e.target.checked;
-        saveState();
-      });
-
-      document.getElementById("fontIncreaseBtn").addEventListener("click", () => {
-        if ((state.fontSize || 32) < 56) {
-          state.fontSize = (state.fontSize || 32) + 4;
-          applySettings();
-          saveState();
-        }
-      });
-
-      document.getElementById("fontDecreaseBtn").addEventListener("click", () => {
-        if ((state.fontSize || 32) > 20) {
-          state.fontSize = (state.fontSize || 32) - 4;
-          applySettings();
-          saveState();
-        }
-      });
-
-      document.querySelectorAll(".swatch").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.bg = btn.dataset.bg;
-          state.card = btn.dataset.card;
-          state.text = btn.dataset.text;
-          applySettings();
-          saveState();
-        });
-      });
-
-      applySettings();
-      renderAdhkarList();
-      renderCounter();
-    })();
-  </script>
-</body>
-</html>
+        <div class="setting-row">
+          <span>تنزيل الموقع على الهاتف</span>
+          <button type="button" class="btn btn-primary" id="installAppBtn">تثبيت التطبيق</button>
+        </div>
+        <div class="install-tip" id="installTipText">
+          من الجوال: اضغط على «تثبيت التطبيق» أو من قائمة المتصفح اختر «إضافة إلى الشاشة
